@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EduSphere — Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="bg"></canvas>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-logo">E</div>
+                <div>
+                    <strong>EduSphere</strong>
+                    <span>Management Suite</span>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <div class="nav-label">Overview</div>
+                <button class="nav-item active" data-view="home"><i>◆</i> Home</button>
+                <button class="nav-item" data-view="dashboard"><i>▦</i> Dashboard</button>
+
+                <div class="nav-label">Academics</div>
+                <button class="nav-item" data-view="students"><i>◉</i> Students</button>
+                <button class="nav-item" data-view="courses"><i>▤</i> Courses</button>
+                <button class="nav-item" data-view="attendance"><i>✓</i> Attendance</button>
+                <button class="nav-item" data-view="grades"><i>★</i> Grades</button>
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="ava">AD</div>
+                <div>
+                    <strong style="font-size:.84rem">Admin User</strong>
+                    <small>Super Administrator</small>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+                <div class="search">
+                    <span style="color:var(--muted)">⌕</span>
+                    <input id="globalSearch" placeholder="Search students by name or email…">
+                </div>
+
+                <div class="top-actions">
+                    <button class="icon-btn bell" title="Notifications">🔔</button>
+                    <div class="ava">AD</div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- HOME -->
+                <section class="view" id="view-home">
+                    <div class="hero">
+                        <div class="hero-text">
+                            <div class="pill">✨ Next-generation campus operations</div>
+                            <h1>Manage your<br>campus in <span class="grad">3D.</span></h1>
+
+                            <p class="lead">
+                                Students, courses, attendance and grades — unified into one beautifully
+                                animated workspace built for modern institutions.
+                            </p>
+
+                            <div class="hero-btns">
+                                <button class="btn primary" data-go="dashboard">Open Dashboard →</button>
+                                <button class="btn ghost" data-go="students">Manage Students</button>
+                            </div>
+
+                            <div class="hero-stats">
+                                <div><strong id="heroStudents">0</strong><span>Students</span></div>
+                                <div><strong id="heroCourses">0</strong><span>Courses</span></div>
+                                <div><strong id="heroGpa">0.00</strong><span>Avg GPA</span></div>
+                                <div><strong id="heroAtt">0%</strong><span>Attendance</span></div>
+                            </div>
+                        </div>
+
+                        <div class="hero-3d">
+                            <div class="scene">
+                                <div class="ring"></div>
+                                <div class="ring r2"></div>
+
+                                <div class="cube">
+                                    <div class="face f1">E</div>
+                                    <div class="face f2">◆</div>
+                                    <div class="face f3">◉</div>
+                                    <div class="face f4">★</div>
+                                    <div class="face f5">▦</div>
+                                    <div class="face f6">✓</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DASHBOARD -->
+                <section class="view hidden" id="view-dashboard">
+                    <div class="page-head">
+                        <h2>Dashboard</h2>
+                        <p>Your institution at a glance — live metrics and insights.</p>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="stat-card tilt">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-value" id="statStudents">0</div>
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-trend up">▲ Enrolled this term</div>
+                        </div>
+
+                        <div class="stat-card tilt">
+                            <div class="stat-icon">🎓</div>
+                            <div class="stat-value" id="statActive">0</div>
+                            <div class="stat-label">Active Students</div>
+                            <div class="stat-trend up">▲ Currently studying</div>
+                        </div>
+
+                        <div class="stat-card tilt">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-value" id="statGpa">0.00</div>
+                            <div class="stat-label">Average GPA</div>
+                            <div class="stat-trend up">▲ Out of 4.00</div>
+                        </div>
+
+                        <div class="stat-card tilt">
+                            <div class="stat-icon">✓</div>
+                            <div class="stat-value" id="statAtt">0%</div>
+                            <div class="stat-label">Attendance Rate</div>
+                            <div class="stat-trend down">▼ Monitor closely</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Enrollment by Course <small>students</small></h3>
+                            <div class="bars" id="courseBars"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Attendance Split <small>overall</small></h3>
+
+                            <div class="donut-wrap">
+                                <div class="donut" id="donut">
+                                    <div class="donut-in">
+                                        <strong id="donutPct">0%</strong>
+                                        <span>Present</span>
+                                    </div>
+                                </div>
+
+                                <div class="legend">
+                                    <div><span class="dot" style="background:var(--accent2)"></span> Present / On time</div>
+                                    <div><span class="dot" style="background:var(--danger)"></span> Absent / Late</div>
+                                    <div><span class="dot" style="background:var(--accent)"></span> Total records</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Top Performers <small>by GPA</small></h3>
+                            <div class="list" id="topStudents"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Recent Activity <small>live log</small></h3>
+                            <div class="activity" id="activityList"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STUDENTS -->
+                <section class="view hidden" id="view-students">
+                    <div class="page-head">
+                        <h2>Students</h2>
+                        <p>Create, edit and manage every student record in your institution.</p>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="field" style="max-width:300px">
+                            <span style="color:var(--muted)">⌕</span>
+                            <input id="studentSearch" placeholder="Search students…">
+                        </div>
+
+                        <div class="field" style="max-width:190px">
+                            <select id="courseFilter">
+                                <option value="">All Courses</option>
+                            </select>
+                        </div>
+
+                        <div class="field" style="max-width:170px">
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <button class="btn primary sm" id="addStudentBtn" style="margin-left:auto">
+                            ＋ Add Student
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Year</th>
+                                    <th>GPA</th>
+                                    <th>Attendance</th>
+                                    <th>Status</th>
+                                    <th style="text-align:right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- COURSES -->
+                <section class="view hidden" id="view-courses">
+                    <div class="page-head">
+                        <h2>Courses</h2>
+                        <p>Programs offered across the institution and their enrollment.</p>
+                    </div>
+
+                    <div class="grid-3" id="courseGrid"></div>
+                </section>
+
+                <!-- ATTENDANCE -->
+                <section class="view hidden" id="view-attendance">
+                    <div class="page-head">
+                        <h2>Attendance</h2>
+                        <p>Mark today's register and track overall attendance health.</p>
+                    </div>
+
+                    <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+                        <div class="stat-card">
+                            <div class="stat-value" id="attPresent" style="color:var(--ok)">0</div>
+                            <div class="stat-label">Present Today</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-value" id="attAbsent" style="color:var(--danger)">0</div>
+                            <div class="stat-label">Absent Today</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-value" id="attUnmarked" style="color:var(--warn)">0</div>
+                            <div class="stat-label">Unmarked</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Today's Register <small id="todayLabel"></small></h3>
+                        <div id="attList"></div>
+                    </div>
+                </section>
+
+                <!-- GRADES -->
+                <section class="view hidden" id="view-grades">
+                    <div class="page-head">
+                        <h2>Grades</h2>
+                        <p>Enter subject scores — GPA and letter grades update instantly.</p>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table style="min-width:880px">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Math</th>
+                                    <th>Science</th>
+                                    <th>English</th>
+                                    <th>History</th>
+                                    <th>Average</th>
+                                    <th>GPA</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradeRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- STUDENT MODAL -->
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <h3 id="modalTitle">Add Student</h3>
+            <p class="sub" id="modalSub">Fill in the details to create a new student record.</p>
+
+            <form id="studentForm" autocomplete="off">
+                <input type="hidden" id="fId">
+
+                <div class="form-grid">
+                    <div class="full">
+                        <label class="lbl">Full Name</label>
+                        <input class="inp" id="fName" placeholder="e.g. Ava Thompson" required>
+                    </div>
+
+                    <div class="full">
+                        <label class="lbl">Email Address</label>
+                        <input class="inp" id="fEmail" type="email" placeholder="name@edu.sphere" required>
+                    </div>
+
+                    <div>
+                        <label class="lbl">Course</label>
+                        <select class="inp" id="fCourse"></select>
+                    </div>
+
+                    <div>
+                        <label class="lbl">Year</label>
+                        <select class="inp" id="fYear">
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="lbl">Status</label>
+                        <select class="inp" id="fStatus">
+                            <option>Active</option>
+                            <option>Pending</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="lbl">Attendance %</label>
+                        <input class="inp" id="fAtt" type="number" min="0" max="100" value="90">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn ghost sm" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn primary sm" id="saveBtn">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toasts"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
